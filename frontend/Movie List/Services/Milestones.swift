@@ -21,9 +21,9 @@ enum Milestone: Int, CaseIterable, Identifiable {
 
     var line: String {
         switch self {
-        case .films10: return "Your first 10 films — the marquee is lit!"
-        case .films50: return "50 films. You're a true regular."
-        case .films100: return "100 films! Centurion of cinema."
+        case .films10: return "Ten films in. The lights are on."
+        case .films50: return "50 films. A regular."
+        case .films100: return "100 films. That's a season pass."
         case .films1000: return "1,000 films. Legendary."
         case .films10000: return "10,000 films. Are you a projector?"
         }

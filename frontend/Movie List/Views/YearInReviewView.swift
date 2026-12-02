@@ -260,8 +260,8 @@ struct YearSlideView: View {
                 LinearGradient(colors: [Theme.accent.opacity(0.28), .clear], startPoint: .topLeading, endPoint: .center)
             }
         )
-        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).stroke(Theme.stroke, lineWidth: 1))
+        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.stroke, lineWidth: 1))
     }
 
     @ViewBuilder
@@ -295,11 +295,11 @@ struct YearSlideView: View {
                 ForEach(Array(genres.enumerated()), id: \.offset) { index, genre in
                     HStack(spacing: 14) {
                         Text("\(index + 1)")
-                            .font(.system(size: 30, weight: .heavy, design: .rounded))
+                            .font(Theme.display(30, weight: .heavy))
                             .foregroundStyle(Theme.accentGradient)
                             .frame(width: 34)
                         Text(genre.name)
-                            .font(.title2.weight(.bold))
+                            .font(Theme.display(.title2, weight: .bold))
                             .foregroundColor(Theme.textPrimary)
                         Spacer()
                         Text("\(genre.count) \(genre.count == 1 ? "film" : "films")")
@@ -353,7 +353,7 @@ struct YearSlideView: View {
 
     private func headline(_ text: String) -> some View {
         Text(text)
-            .font(.system(size: 30, weight: .heavy, design: .rounded))
+            .font(Theme.display(30, weight: .heavy))
             .foregroundColor(Theme.textPrimary)
             .fixedSize(horizontal: false, vertical: true)
     }
@@ -361,10 +361,10 @@ struct YearSlideView: View {
     private func bigNumber(_ value: Int, label: String) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             Text("\(value)")
-                .font(.system(size: 96, weight: .heavy, design: .rounded))
+                .font(Theme.display(96, weight: .heavy))
                 .foregroundStyle(Theme.accentGradient)
             Text(label)
-                .font(.title.weight(.bold))
+                .font(Theme.display(.title, weight: .bold))
                 .foregroundColor(Theme.textPrimary)
         }
     }

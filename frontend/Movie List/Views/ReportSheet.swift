@@ -164,7 +164,7 @@ struct ReportSheet: View {
                     .padding(.top, 30)
                     .accessibilityHidden(true)
                 Text("Thanks — we review reports within 24 hours")
-                    .font(.title3.weight(.bold))
+                    .font(Theme.display(.title3, weight: .bold))
                     .foregroundColor(Theme.textPrimary)
                     .multilineTextAlignment(.center)
                 Text("If it breaks our Terms of Service, we'll remove the content and may suspend the account.")

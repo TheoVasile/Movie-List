@@ -48,7 +48,7 @@ struct PollCard: View {
             }
         }
         .padding(16)
-        .cardStyle(cornerRadius: 20)
+        .cardStyle()
         .alert("Couldn't save your vote", isPresented: $failed) {
             Button("OK", role: .cancel) {}
         } message: {
@@ -63,7 +63,7 @@ struct PollCard: View {
                 .tracking(1.2)
                 .foregroundStyle(Theme.accentGradient)
             if !poll.closed {
-                Text(poll.started_by_me ? "Your vote is open. Pick one too!" : "\(poll.created_by_name ?? "Someone") wants to pick tonight's film. Pick one!")
+                Text(poll.started_by_me ? "Your vote is open. Add your pick." : "\(poll.created_by_name ?? "Someone") started a vote for tonight's film.")
                     .font(.headline)
                     .foregroundColor(Theme.textPrimary)
                 if let closesAt = poll.closesAt {
@@ -84,7 +84,7 @@ struct PollCard: View {
                     .font(.caption.weight(.semibold))
                     .foregroundColor(Theme.textSecondary)
                 Text(winner.title)
-                    .font(.title3.weight(.bold))
+                    .font(Theme.display(.title3, weight: .bold))
                     .foregroundColor(Theme.textPrimary)
                     .lineLimit(2)
                 tally(winner)

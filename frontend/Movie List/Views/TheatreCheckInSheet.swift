@@ -126,7 +126,7 @@ struct TheatreCheckInSheet: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text("What did you see?")
-                .font(.title2.weight(.bold))
+                .font(Theme.display(.title2, weight: .bold))
                 .foregroundColor(Theme.textPrimary)
             Label("At \(theatre)", systemImage: "ticket")
                 .font(.subheadline.weight(.semibold))
@@ -232,7 +232,7 @@ struct TheatreCheckInSheet: View {
             Spacer(minLength: 0)
         }
         .padding(14)
-        .cardStyle(cornerRadius: 18)
+        .cardStyle()
         // Tapping anywhere but the buttons opens the film's info
         .contentShape(Rectangle())
         .onTapGesture {

@@ -234,7 +234,7 @@ struct UsernameSetupView: View {
                     .foregroundColor(Theme.textSecondary)
                 HStack(spacing: 4) {
                     Text("@")
-                        .font(.title3.weight(.bold))
+                        .font(Theme.display(.title3, weight: .bold))
                         .foregroundStyle(Theme.accentGradient)
                     TextField("username", text: $handle)
                         .font(.title3.weight(.semibold))
@@ -312,7 +312,7 @@ struct FollowingSection: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Text("Following")
-                    .font(.title3.weight(.bold))
+                    .font(Theme.display(.title3, weight: .bold))
                     .foregroundColor(Theme.textPrimary)
                 Spacer()
                 if social.profile?.handle != nil {
@@ -349,7 +349,7 @@ struct FollowingSection: View {
                             .foregroundColor(Theme.textTertiary)
                     }
                     .padding(14)
-                    .cardStyle(cornerRadius: 16)
+                    .cardStyle()
                 }
                 .buttonStyle(PressableButtonStyle(scale: 0.98))
             }
@@ -426,7 +426,7 @@ struct PersonRow: View {
             }
         }
         .padding(12)
-        .cardStyle(cornerRadius: 16)
+        .cardStyle()
     }
 }
 
@@ -499,7 +499,7 @@ struct FollowRequestRow: View {
         }
         .buttonStyle(PressableButtonStyle(scale: 0.92))
         .padding(12)
-        .cardStyle(cornerRadius: 16)
+        .cardStyle()
     }
 }
 
@@ -522,7 +522,7 @@ struct Avatar: View {
                     .scaledToFill()
             } else {
                 Text(String(name.first ?? "?").uppercased())
-                    .font(.system(size: size * 0.45, weight: .bold, design: .rounded))
+                    .font(Theme.display(size * 0.45, weight: .bold))
                     .foregroundColor(Theme.onAccent)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(Theme.accentGradient)
@@ -622,7 +622,7 @@ struct BlockedAccountsView: View {
                                 .buttonStyle(.borderless)
                         }
                         .padding(12)
-                        .cardStyle(cornerRadius: 16)
+                        .cardStyle()
                     }
                     Text("Unblocking doesn't make you follow each other again.")
                         .font(.caption)
@@ -848,7 +848,7 @@ struct FindPeopleView: View {
                     Spacer(minLength: 0)
                 }
                 .padding(14)
-                .cardStyle(cornerRadius: 16)
+                .cardStyle()
             }
             .buttonStyle(PressableButtonStyle(scale: 0.98))
             .disabled(findingContacts)
@@ -877,7 +877,7 @@ struct FindPeopleView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             }
             .padding(14)
-            .cardStyle(cornerRadius: 16)
+            .cardStyle()
             .padding(.top, 6)
         }
     }
@@ -926,7 +926,7 @@ struct FriendProfileView: View {
                            version: lists?.avatar_version ?? person.avatar_version)
                     VStack(alignment: .leading, spacing: 4) {
                         Text("@\(person.handle)")
-                            .font(.title2.weight(.heavy))
+                            .font(Theme.display(.title2, weight: .heavy))
                             .foregroundColor(Theme.textPrimary)
                         Text(person.display_name)
                             .font(.subheadline)
@@ -1135,7 +1135,7 @@ struct FriendProfileView: View {
         .frame(maxWidth: .infinity, minHeight: 64)
         .padding(.vertical, 12)
         .padding(.horizontal, 8)
-        .cardStyle(cornerRadius: 16)
+        .cardStyle()
     }
 
     private func load() {
@@ -1172,7 +1172,7 @@ struct FriendProfileView: View {
                 .foregroundColor(Theme.textTertiary)
         }
         .padding(12)
-        .cardStyle(cornerRadius: 16)
+        .cardStyle()
     }
 }
 
@@ -1245,7 +1245,7 @@ struct FriendListView: View {
                                 Circle().fill(Theme.textTertiary).frame(width: 6, height: 6)
                             } else {
                                 Text("\(film.rank)")
-                                    .font(.system(size: 18, weight: .heavy, design: .rounded))
+                                    .font(Theme.display(18, weight: .heavy))
                                     .monospacedDigit()
                                     .foregroundStyle(film.rank <= 3 ? AnyShapeStyle(Theme.accentGradient) : AnyShapeStyle(Theme.textTertiary))
                                     .minimumScaleFactor(0.5)
@@ -1403,7 +1403,7 @@ struct FollowedListsSection: View {
             if !store.lists.isEmpty {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Lists You Follow")
-                        .font(.title3.weight(.bold))
+                        .font(Theme.display(.title3, weight: .bold))
                         .foregroundColor(Theme.textPrimary)
                     ForEach(store.lists) { list in
                         NavigationLink {
@@ -1427,7 +1427,7 @@ struct FollowedListsSection: View {
                                     .foregroundColor(Theme.textTertiary)
                             }
                             .padding(12)
-                            .cardStyle(cornerRadius: 16)
+                            .cardStyle()
                         }
                         .buttonStyle(PressableButtonStyle(scale: 0.98))
                     }

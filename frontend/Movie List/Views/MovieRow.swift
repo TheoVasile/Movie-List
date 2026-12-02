@@ -37,11 +37,13 @@ struct MovieRow: View {
                 .overlay(alignment: .bottomTrailing) {
                     if aiPlaced {
                         // A quiet reminder, not a badge: the spot was suggested, not chosen
-                        Image(systemName: "sparkles")
-                            .font(.system(size: 9, weight: .semibold))
+                        Text("AI")
+                            .font(.system(size: 8, weight: .bold).monospaced())
                             .foregroundColor(Theme.textSecondary)
-                            .padding(3)
-                            .background(Theme.surface.opacity(0.85), in: Circle())
+                            .padding(.horizontal, 3)
+                            .padding(.vertical, 1)
+                            .background(Theme.surface.opacity(0.9), in: RoundedRectangle(cornerRadius: 3))
+                            .overlay(RoundedRectangle(cornerRadius: 3).stroke(Theme.stroke, lineWidth: 1))
                             .offset(x: 4, y: 4)
                             .accessibilityLabel("Placed by AI")
                     }
@@ -149,33 +151,33 @@ struct MovieRow: View {
             ZStack {
                 Theme.surface
                 if ranked && movie.rank == 1 {
-                    Theme.accentGradient.opacity(0.12)
+                    Theme.accent.opacity(0.07)
                 }
             }
         )
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
                 .stroke(movie.rank == 1 ? Theme.accent.opacity(0.35) : Theme.stroke, lineWidth: 1)
         )
     }
 
     private var rankBadge: some View {
         Text("\(movie.rank)")
-            .font(.system(size: 12, weight: .black, design: .rounded))
+            .font(Theme.display(12, weight: .black))
             .monospacedDigit()
             .foregroundColor(movie.rank <= 3 ? Theme.onAccent : Theme.textPrimary)
             .lineLimit(1)
             .fixedSize()
             .contentTransition(.numericText())
             .animation(Theme.spring, value: movie.rank)
-            .padding(.horizontal, 7)
+            .padding(.horizontal, 6)
             .frame(minWidth: 24, minHeight: 22)
             .background(
-                Capsule().fill(movie.rank <= 3 ? AnyShapeStyle(Theme.accentGradient) : AnyShapeStyle(Theme.surface))
+                RoundedRectangle(cornerRadius: 4, style: .continuous)
+                    .fill(movie.rank <= 3 ? Theme.accent : Theme.surface)
             )
-            .overlay(Capsule().stroke(movie.rank <= 3 ? Color.clear : Theme.stroke, lineWidth: 1))
-            .shadow(color: Theme.shadow.opacity(0.4), radius: 4, y: 2)
+            .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).stroke(movie.rank <= 3 ? Color.clear : Theme.textPrimary.opacity(0.25), lineWidth: 1))
             .accessibilityLabel("Ranked \(movie.rank)")
     }
 

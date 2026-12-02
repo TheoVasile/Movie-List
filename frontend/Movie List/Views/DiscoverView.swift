@@ -390,12 +390,12 @@ private extension DiscoverView {
 
     var aiConsentSheet: some View {
         VStack(spacing: 18) {
-            Image(systemName: "brain")
-                .font(.system(size: 40))
+            Image(systemName: Theme.aiSymbol)
+                .font(.system(size: 34))
                 .foregroundStyle(Theme.accentGradient)
                 .accessibilityHidden(true)
             Text("Allow AI Features?")
-                .font(.title2.bold())
+                .font(Theme.display(.title2))
                 .foregroundColor(Theme.textPrimary)
             Text("AI Picks in Discover, Smart Placement and Movie Night with friends send titles in your lists to a third-party AI provider. AI Picks and Smart Placement also send films you liked or marked Not for Me in Discover, and AI Picks and Movie Night your iPhone's country and language. Your name and email are never sent. You can change this any time in Settings.")
                 .font(.subheadline)
@@ -412,7 +412,7 @@ private extension DiscoverView {
                     .foregroundColor(Theme.onAccent)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
-                    .background(Theme.accentGradient, in: Capsule())
+                    .background(Theme.accent, in: RoundedRectangle(cornerRadius: Theme.buttonRadius, style: .continuous))
             }
             Button("Not Now") {
                 aiConsentAsked = true
@@ -445,7 +445,7 @@ private extension DiscoverView {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     Text("How Discover Works")
-                        .font(.title2.bold())
+                        .font(Theme.display(.title2, weight: .bold))
                         .foregroundColor(Theme.textPrimary)
                         .frame(maxWidth: .infinity)
                     introRow("heart.fill", "Swipe Right to Like", "Discover recommends more films like it.")
@@ -509,7 +509,7 @@ private extension DiscoverView {
         }
     }
 
-    // Sparkles mark AI recommendations, so they only appear while AI Picks is the chosen source
+    // The AI mark only appears while AI Picks is the chosen source
     var showingAIPicks: Bool {
         canUseAI && useAI
     }
@@ -533,7 +533,7 @@ private extension DiscoverView {
             if !isUnder18 {
                 Section("Recommendations") {
                     Picker("Recommendations", selection: Binding(get: { showingAIPicks }, set: setAIPicks)) {
-                        Label("AI Picks", systemImage: "sparkles").tag(true)
+                        Label("AI Picks", systemImage: Theme.aiSymbol).tag(true)
                         Label("Classic", systemImage: "film").tag(false)
                     }
                     .pickerStyle(.inline)
@@ -575,8 +575,8 @@ private extension DiscoverView {
             openFilters()
         } label: {
             HStack(spacing: 8) {
-                // Sparkles only while the AI is actually picking, not after falling back to TMDb
-                Image(systemName: showingAIPicks && viewModel.usesAI ? "sparkles" : viewModel.genreFilter.isEmpty ? "wand.and.stars" : "line.3.horizontal.decrease")
+                // The AI mark only while the AI is actually picking, not after falling back to TMDb
+                Image(systemName: showingAIPicks && viewModel.usesAI ? Theme.aiSymbol : "line.3.horizontal.decrease")
                     .foregroundStyle(Theme.accentGradient)
                 Text(genreSummary)
                     .foregroundColor(Theme.textSecondary)
@@ -768,7 +768,7 @@ private extension DiscoverView {
         } label: {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(spacing: 10) {
-                    Image(systemName: "wand.and.stars")
+                    Image(systemName: "line.3.horizontal.decrease")
                         .foregroundStyle(Theme.accentGradient)
                     Text("Automatic")
                         .font(.headline)
@@ -804,7 +804,7 @@ private extension DiscoverView {
             }
             .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .cardStyle(cornerRadius: 16)
+            .cardStyle()
             .overlay(RoundedRectangle(cornerRadius: 16).stroke(isSelected ? Theme.accent.opacity(0.6) : Color.clear, lineWidth: 1.5))
         }
         .buttonStyle(PressableButtonStyle(scale: 0.98))
@@ -883,7 +883,7 @@ private extension DiscoverView {
 
     func stamp(_ text: String, icon: String, color: Color, rotation: Double) -> some View {
         Label(text, systemImage: icon)
-            .font(.system(size: 30, weight: .black, design: .rounded))
+            .font(Theme.display(30, weight: .black))
             .tracking(2)
             .lineLimit(1)
             // Long text shrinks rather than running off the card
@@ -1053,9 +1053,9 @@ private extension DiscoverView {
             }
         } else {
             VStack(spacing: 16) {
-                RoundedRectangle(cornerRadius: 28, style: .continuous)
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .fill(Theme.surface)
-                    .overlay(Shimmer().clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous)))
+                    .overlay(Shimmer().clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous)))
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 Text("Finding films for you…")
                     .font(.subheadline)
@@ -1211,10 +1211,10 @@ private struct DiscoverCard: View {
     var body: some View {
         // Every card is as wide as the screen allows and as tall as the space left, whatever the poster's
         // shape, so cards never change size from one film to the next
-        PosterImage(path: movie.poster_path, cornerRadius: 28, size: .xlarge)
+        PosterImage(path: movie.poster_path, cornerRadius: 18, size: .xlarge)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .overlay(alignment: .bottom) { info }
-            .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             .shadow(color: Theme.shadow.opacity(0.55), radius: 24, y: 12)
     }
 
@@ -1247,7 +1247,7 @@ private struct DiscoverCard: View {
                 }
             }
             Text(movie.title)
-                .font(.system(size: 28, weight: .heavy, design: .rounded))
+                .font(Theme.display(28, weight: .heavy))
                 .foregroundColor(Theme.posterText)
                 .lineLimit(3)
                 .minimumScaleFactor(0.7)
@@ -1258,7 +1258,7 @@ private struct DiscoverCard: View {
                 friendBadge
             }
             if let reason = movie.reason, !reason.isEmpty {
-                Label(reason, systemImage: "sparkles")
+                Label(reason, systemImage: movie.ai == true ? Theme.aiSymbol : "film.stack")
                     .font(.subheadline.weight(.medium))
                     .foregroundColor(Theme.posterText.opacity(0.9))
                     .lineLimit(showDetails ? 4 : 2)

@@ -237,7 +237,7 @@ struct MovieDetailView: View {
                     .rotationEffect(.degrees(-90))
                     .animation(.easeOut(duration: 0.8).delay(0.3), value: revealed)
                 Text(String(format: "%.1f", info.voteAverage))
-                    .font(.system(size: 17, weight: .heavy, design: .rounded))
+                    .font(Theme.display(17, weight: .heavy))
                     .foregroundColor(Theme.textPrimary)
             }
             .frame(width: 56, height: 56)
@@ -253,7 +253,7 @@ struct MovieDetailView: View {
             if !info.certification.isEmpty {
                 VStack(spacing: 3) {
                     Text(info.certification)
-                        .font(.system(size: 17, weight: .heavy, design: .rounded))
+                        .font(Theme.display(17, weight: .heavy))
                         .foregroundColor(Theme.textPrimary)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 3)
@@ -404,7 +404,7 @@ struct MovieDetailView: View {
             showingMoreLikeThis = true
         } label: {
             HStack(spacing: 12) {
-                Image(systemName: "sparkles.rectangle.stack")
+                Image(systemName: "rectangle.stack")
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(Theme.accentGradient)
                     .frame(width: 28)
@@ -500,7 +500,7 @@ struct MovieDetailView: View {
                     }
                 }
                 Text(movie.title ?? "")
-                    .font(.system(size: 30, weight: .heavy, design: .rounded))
+                    .font(Theme.display(30, weight: .heavy))
                     .foregroundColor(Theme.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
                 // Every genre; gone if TMDb has none or they couldn't be loaded
@@ -511,7 +511,7 @@ struct MovieDetailView: View {
                 }
                 if let onApprovePlacement, !placementApproved {
                     HStack(spacing: 6) {
-                        Image(systemName: "sparkles")
+                        Image(systemName: Theme.aiSymbol)
                             .accessibilityHidden(true)
                         Text("Placed by AI")
                         Text("·")

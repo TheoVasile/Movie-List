@@ -198,7 +198,7 @@ private extension LetterboxdImportView {
                 Spacer()
             }
             .padding(14)
-            .cardStyle(cornerRadius: 16)
+            .cardStyle()
         }
         .buttonStyle(PressableButtonStyle())
     }
@@ -209,7 +209,7 @@ private extension LetterboxdImportView {
                 .controlSize(.large)
                 .tint(Theme.accent)
             Text("Matching your films")
-                .font(.title3.weight(.bold))
+                .font(Theme.display(.title3, weight: .bold))
                 .foregroundColor(Theme.textPrimary)
             Text("Each film is looked up on TMDb. Long lists can take a minute, so keep the app open.")
                 .font(.subheadline)
@@ -328,7 +328,7 @@ private extension LetterboxdImportView {
                 ReviewPrompter.ask(requestReview, after: .importCompleted)
             case .failure(let error):
                 print("Letterboxd import failed:", error.localizedDescription)
-                errorMessage = "Something went wrong while importing. Check your connection and try again."
+                errorMessage = "The import stopped partway. Check your connection and try again."
                 withAnimation(Theme.spring) {
                     step = previousStep
                 }

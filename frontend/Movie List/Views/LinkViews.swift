@@ -214,7 +214,7 @@ struct JoinGroupSheet: View {
                         .tracking(1.5)
                         .foregroundStyle(Theme.accentGradient)
                     Text(preview.group_name)
-                        .font(.system(size: 30, weight: .heavy, design: .rounded))
+                        .font(Theme.display(30, weight: .heavy))
                         .foregroundColor(Theme.textPrimary)
                         .multilineTextAlignment(.center)
                     Text("\(preview.inviter_handle.map { "@\($0) invited you" } ?? "You're invited") · \(preview.member_count) \(preview.member_count == 1 ? "person" : "people") in the group")
@@ -337,7 +337,7 @@ struct InviteFriendsButton: View {
                         .foregroundColor(Theme.textTertiary)
                 }
                 .padding(14)
-                .cardStyle(cornerRadius: 16)
+                .cardStyle()
             }
             .buttonStyle(PressableButtonStyle(scale: 0.98))
             .sheet(item: $shareItem) { item in

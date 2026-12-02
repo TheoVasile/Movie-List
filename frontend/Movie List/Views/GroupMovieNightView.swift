@@ -202,7 +202,7 @@ struct GroupMovieNightView: View {
                 .allowsHitTesting(false)
             }
             .padding(12)
-            .cardStyle(cornerRadius: 16)
+            .cardStyle()
         }
         .buttonStyle(PressableButtonStyle(scale: 0.98))
         .accessibilityLabel("Who's in: You, \(group.members.map { "@\($0.handle)" }.joined(separator: ", "))")
@@ -261,7 +261,7 @@ struct GroupMovieNightView: View {
                 Spacer()
             }
             .padding(12)
-            .cardStyle(cornerRadius: 16)
+            .cardStyle()
             .opacity(likedCount < 2 ? 0.6 : 1)
         }
         .disabled(likedCount < 2 || startingVote)
@@ -350,7 +350,7 @@ struct GroupMovieNightView: View {
                         .foregroundColor(Theme.textSecondary)
                 } else if let reason = pick.reason {
                     // Sparkles only mark the AI's picks; Classic reasons come from TMDb and the watchlists
-                    Label(reason, systemImage: pick.ai == true ? "sparkles" : "film.stack")
+                    Label(reason, systemImage: pick.ai == true ? Theme.aiSymbol : "film.stack")
                         .font(.caption)
                         .foregroundColor(Theme.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -382,7 +382,7 @@ struct GroupMovieNightView: View {
             }
         }
         .padding(14)
-        .cardStyle(cornerRadius: 18)
+        .cardStyle()
         // Tapping anywhere but the buttons opens the film's info
         .contentShape(Rectangle())
         .onTapGesture { showDetails(pick.movie) }

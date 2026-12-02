@@ -413,14 +413,13 @@ private extension ListView {
         }
     }
 
-    // Outline that glows around a movie right after its rank changes. Only built for that one
-    // row, since a glow drawn at zero opacity still costs a shadow pass on every row
+    // Outline drawn around a movie right after its rank changes. Only built for that one
+    // row, since it only matters for the row that moved
     @ViewBuilder
     func highlightRing(for movie: CDMovie) -> some View {
         if highlightedMovieID == movie.id {
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
                 .stroke(Theme.accentGradient, lineWidth: 2.5)
-                .shadow(color: Theme.accent.opacity(0.6), radius: 10)
                 .allowsHitTesting(false)
                 .transition(.opacity)
         }
@@ -497,7 +496,7 @@ private extension ListView {
         } label: {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(listTitle)
-                    .font(.largeTitle.weight(.bold))
+                    .font(Theme.display(.largeTitle, weight: .bold))
                     .foregroundColor(Theme.textPrimary)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
@@ -638,7 +637,7 @@ private extension ListView {
                         Haptics.tap()
                         withAnimation(Theme.spring) { viewModel.showAIPlacedOnly.toggle() }
                     } label: {
-                        Label("Placed by AI", systemImage: "sparkles")
+                        Label("Placed by AI", systemImage: Theme.aiSymbol)
                             .font(.caption.weight(.semibold))
                             .foregroundColor(viewModel.showAIPlacedOnly ? Theme.onAccent : Theme.textSecondary)
                             .padding(.horizontal, 12)
@@ -995,7 +994,7 @@ struct PickCard: View {
                     .tracking(1.2)
                     .foregroundStyle(Theme.accentGradient)
                 Text(title)
-                    .font(.title3.weight(.heavy))
+                    .font(Theme.display(.title3, weight: .heavy))
                     .foregroundColor(Theme.textPrimary)
                     .lineLimit(2)
                 HStack(spacing: 4) {
@@ -1023,25 +1022,24 @@ struct PickCard: View {
                 PosterBackdrop(path: posterPath)
             }
         )
-        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .stroke(Theme.accent.opacity(0.25), lineWidth: 1)
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .stroke(Theme.stroke, lineWidth: 1)
         )
-        .shadow(color: Theme.shadow.opacity(0.4), radius: 18, y: 10)
     }
 
     private func rankBadge(_ rank: Int) -> some View {
         Text("#\(rank)")
-            .font(.system(size: 15, weight: .black, design: .rounded))
+            .font(Theme.display(15, weight: .black))
+            .monospacedDigit()
             .foregroundColor(Theme.onAccent)
             .contentTransition(.numericText())
             .animation(Theme.spring, value: rank)
-            .padding(.horizontal, 9)
-            .padding(.vertical, 4)
-            .background(Theme.accentGradient)
-            .clipShape(Capsule())
-            .shadow(color: Theme.shadow.opacity(0.4), radius: 6, y: 2)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 3)
+            .background(Theme.accent)
+            .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
             .padding(8)
             .accessibilityLabel("Ranked \(rank) in this list")
     }

@@ -142,7 +142,7 @@ struct DiaryRow: View {
             if showsDate, let date = entry.date {
                 VStack(spacing: 0) {
                     Text(date.formatted(.dateTime.day()))
-                        .font(.title3.weight(.heavy))
+                        .font(Theme.display(.title3, weight: .heavy))
                         .foregroundColor(Theme.textPrimary)
                     Text(date.formatted(.dateTime.weekday(.abbreviated)).uppercased())
                         .font(.caption2.weight(.bold))
@@ -225,7 +225,7 @@ struct WatchHistoryCard: View {
             }
         }
         .padding(14)
-        .cardStyle(cornerRadius: 18)
+        .cardStyle()
         .onAppear(perform: load)
         .onChange(of: movie.watched) { _ in load() }
         .sheet(isPresented: $showLogSheet) {

@@ -306,7 +306,7 @@ struct UserSettingsView : View {
 
                 Section {
                     Toggle(isOn: $aiAllowed) {
-                        Label("Allow AI Features", systemImage: "brain")
+                        Label("Allow AI Features", systemImage: Theme.aiSymbol)
                     }
                     .tint(Theme.accent)
                     .disabled(isUnder18)

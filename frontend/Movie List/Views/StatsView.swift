@@ -249,7 +249,7 @@ struct StatsView: View {
             showYearInReview = true
         } label: {
             HStack(spacing: 14) {
-                Image(systemName: "sparkles.rectangle.stack.fill")
+                Image(systemName: "calendar")
                     .font(.title)
                     .foregroundStyle(Theme.accentGradient)
                 VStack(alignment: .leading, spacing: 3) {
@@ -267,7 +267,7 @@ struct StatsView: View {
             }
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .cardStyle(cornerRadius: 20)
+            .cardStyle()
         }
         .buttonStyle(PressableButtonStyle(scale: 0.98))
     }
@@ -312,7 +312,7 @@ struct StatsView: View {
                 .font(.subheadline)
                 .foregroundStyle(Theme.accentGradient)
             Text(value)
-                .font(.title3.weight(.heavy))
+                .font(Theme.display(.title3, weight: .heavy))
                 .foregroundColor(Theme.textPrimary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
@@ -322,7 +322,7 @@ struct StatsView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 16)
-        .cardStyle(cornerRadius: 18)
+        .cardStyle()
     }
 
     private func tasteCard(top: Double, all: Double) -> some View {
@@ -343,13 +343,13 @@ struct StatsView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
-        .cardStyle(cornerRadius: 18)
+        .cardStyle()
     }
 
     private func score(_ value: Double, label: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(String(format: "%.1f", value))
-                .font(.system(size: 30, weight: .heavy, design: .rounded))
+                .font(Theme.display(30, weight: .heavy))
                 .foregroundStyle(Theme.accentGradient)
             Text(label)
                 .font(.caption.weight(.semibold))
@@ -393,7 +393,7 @@ struct StatsView: View {
             Spacer(minLength: 0)
         }
         .padding(14)
-        .cardStyle(cornerRadius: 18)
+        .cardStyle()
     }
 
     private func chartCard(_ title: String, icon: String, counts: [StatsSummary.Count], vertical: Bool) -> some View {
@@ -431,7 +431,7 @@ struct StatsView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
-        .cardStyle(cornerRadius: 18)
+        .cardStyle()
     }
 
     private func sectionTitle(_ title: String, icon: String) -> some View {
@@ -454,7 +454,7 @@ struct StatsShareCard: View {
                     .tracking(1.5)
                     .foregroundStyle(Theme.accentGradient)
                 Text("\(summary.filmCount) films ranked")
-                    .font(.system(size: 30, weight: .heavy, design: .rounded))
+                    .font(Theme.display(30, weight: .heavy))
                     .foregroundColor(Theme.textPrimary)
             }
             VStack(alignment: .leading, spacing: 12) {

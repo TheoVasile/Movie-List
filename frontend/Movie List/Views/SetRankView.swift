@@ -65,7 +65,7 @@ struct SetRankView : View {
                                 if digits != text { rankText = digits }
                             }
                     }
-                    .font(.system(size: 44, weight: .heavy, design: .rounded))
+                    .font(Theme.display(44, weight: .heavy))
                     .foregroundColor(Theme.textPrimary)
                     .padding(.horizontal, 24)
                     .padding(.vertical, 10)
@@ -99,7 +99,7 @@ struct SetRankView : View {
                 }
             }
             .padding(22)
-            .cardStyle(cornerRadius: 28)
+            .cardStyle()
             .shadow(color: Theme.shadow.opacity(0.5), radius: 30, y: 12)
             .padding(.horizontal, 20)
             .transition(.scale(scale: 0.9).combined(with: .opacity))

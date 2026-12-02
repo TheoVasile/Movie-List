@@ -94,8 +94,7 @@ struct UserProfileView: View {
             } label: {
                 img
                     .padding(4)
-                    .overlay(Circle().stroke(Theme.accentGradient, lineWidth: 3))
-                    .shadow(color: Theme.accent.opacity(0.35), radius: 20)
+                    .overlay(Circle().stroke(Theme.textPrimary.opacity(0.85), lineWidth: 1.5))
                     .overlay(alignment: .bottomTrailing) {
                         Group {
                             if uploadingPhoto {
@@ -140,7 +139,7 @@ struct UserProfileView: View {
                 VStack(spacing: 4) {
                     // Known by their @username, with their name below
                     Text(profile.handle.map { "@\($0)" } ?? viewModel.user?.displayName ?? "No Name")
-                        .font(.title2.weight(.heavy))
+                        .font(Theme.display(.title2))
                         .foregroundColor(Theme.textPrimary)
                     // An Apple Hide My Email address isn't shown, since it means nothing to them
                     Text(profile.handle == nil ? viewModel.shownEmail ?? "" : viewModel.user?.displayName ?? "")
@@ -155,7 +154,7 @@ struct UserProfileView: View {
                 // Placeholders the size of the @username and name, until the profile loads
                 VStack(spacing: 4) {
                     Text("@username")
-                        .font(.title2.weight(.heavy))
+                        .font(Theme.display(.title2))
                     Text("Your Name")
                         .font(.subheadline)
                 }
@@ -167,11 +166,15 @@ struct UserProfileView: View {
     }
 
     private var stats: some View {
-        HStack(spacing: 12) {
-            statTile(value: "\(movieLists.count)", label: "Lists", icon: "film.stack")
-            statTile(value: uniqueTitles.formatted(), label: hasShows ? "Films & Shows" : "Films", icon: "film")
-            statTile(value: topLanguage, label: "Top Language", icon: "globe")
+        // One strip ruled into three columns, like the totals line of a ledger
+        HStack(spacing: 0) {
+            statTile(value: "\(movieLists.count)", label: "Lists")
+            Divider().padding(.vertical, 12)
+            statTile(value: uniqueTitles.formatted(), label: hasShows ? "Films & Shows" : "Films")
+            Divider().padding(.vertical, 12)
+            statTile(value: topLanguage, label: "Top Language")
         }
+        .cardStyle()
         // Not 0 lists and 0 films while the lists are still on their way
         .redacted(reason: movieLists.isEmpty && sync.isFirstSync ? .placeholder : [])
         .appearAnimation(delay: 0.14)
@@ -193,7 +196,7 @@ struct UserProfileView: View {
             Divider().padding(.leading, 56)
             likedLink
         }
-        .cardStyle(cornerRadius: 18)
+        .cardStyle()
         .appearAnimation(delay: 0.16)
     }
 
@@ -205,14 +208,14 @@ struct UserProfileView: View {
             HStack(spacing: 12) {
                 Image(systemName: "person.2.wave.2.fill")
                     .font(.title3)
-                    .foregroundStyle(Theme.accentGradient)
+                    .foregroundStyle(Theme.textSecondary)
                     // Same width for every icon, so the titles line up
                     .frame(width: 28)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Friend Activity")
                         .font(.headline)
                         .foregroundColor(Theme.textPrimary)
-                    Text("What the people you follow are watching and ranking")
+                    Text("What people you follow have been watching")
                         .font(.caption)
                         .foregroundColor(Theme.textSecondary)
                         .lineLimit(1)
@@ -237,7 +240,7 @@ struct UserProfileView: View {
             HStack(spacing: 12) {
                 Image(systemName: "checklist")
                     .font(.title3)
-                    .foregroundStyle(Theme.accentGradient)
+                    .foregroundStyle(Theme.textSecondary)
                     // Same width for every icon, so the titles line up
                     .frame(width: 28)
                 VStack(alignment: .leading, spacing: 2) {
@@ -269,14 +272,14 @@ struct UserProfileView: View {
             HStack(spacing: 12) {
                 Image(systemName: "chart.bar.xaxis")
                     .font(.title3)
-                    .foregroundStyle(Theme.accentGradient)
+                    .foregroundStyle(Theme.textSecondary)
                     // Same width for every icon, so the titles line up
                     .frame(width: 28)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Your Stats")
                         .font(.headline)
                         .foregroundColor(Theme.textPrimary)
-                    Text("Decades, genres, languages and your most underrated pick")
+                    Text("Decades, genres, languages, underrated picks")
                         .font(.caption)
                         .foregroundColor(Theme.textSecondary)
                         .lineLimit(1)
@@ -300,14 +303,14 @@ struct UserProfileView: View {
             HStack(spacing: 12) {
                 Image(systemName: "book.closed.fill")
                     .font(.title3)
-                    .foregroundStyle(Theme.accentGradient)
+                    .foregroundStyle(Theme.textSecondary)
                     // Same width for every icon, so the titles line up
                     .frame(width: 28)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Diary")
                         .font(.headline)
                         .foregroundColor(Theme.textPrimary)
-                    Text("Every film you've watched, by month, with rewatches")
+                    Text("Everything you've watched, by month")
                         .font(.caption)
                         .foregroundColor(Theme.textSecondary)
                         .lineLimit(1)
@@ -333,7 +336,7 @@ struct UserProfileView: View {
             HStack(spacing: 12) {
                 Image(systemName: "paperplane.fill")
                     .font(.title3)
-                    .foregroundStyle(Theme.accentGradient)
+                    .foregroundStyle(Theme.textSecondary)
                     // Same width for every icon, so the titles line up
                     .frame(width: 28)
                 VStack(alignment: .leading, spacing: 2) {
@@ -374,14 +377,14 @@ struct UserProfileView: View {
             HStack(spacing: 12) {
                 Image(systemName: "heart.fill")
                     .font(.title3)
-                    .foregroundStyle(Theme.accentGradient)
+                    .foregroundStyle(Theme.textSecondary)
                     // Same width for every icon, so the titles line up
                     .frame(width: 28)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Liked & Not for Me")
                         .font(.headline)
                         .foregroundColor(Theme.textPrimary)
-                    Text("Films you liked or marked Not for Me in Discover")
+                    Text("Your reactions in Discover")
                         .font(.caption)
                         .foregroundColor(Theme.textSecondary)
                         .lineLimit(1)
@@ -398,23 +401,26 @@ struct UserProfileView: View {
         .buttonStyle(PressableButtonStyle())
     }
 
-    private func statTile(value: String, label: String, icon: String) -> some View {
-        VStack(spacing: 6) {
-            Image(systemName: icon)
-                .font(.subheadline)
-                .foregroundStyle(Theme.accentGradient)
+    private func statTile(value: String, label: String) -> some View {
+        VStack(spacing: 4) {
             Text(value)
-                .font(.title3.weight(.heavy))
+                .font(Theme.display(.title2))
+                .monospacedDigit()
                 .foregroundColor(Theme.textPrimary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
             Text(label)
                 .font(.caption2.weight(.semibold))
+                .tracking(0.8)
+                .textCase(.uppercase)
                 .foregroundColor(Theme.textSecondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 16)
-        .cardStyle(cornerRadius: 18)
+        .padding(.vertical, 14)
+        .padding(.horizontal, 6)
+        .accessibilityElement(children: .combine)
     }
 
     // Each film or show once, however many lists it's in
@@ -435,8 +441,7 @@ struct UserProfileView: View {
     private var listsSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Your Lists")
-                .font(.headline)
-                .foregroundColor(Theme.textPrimary)
+                .sectionLabel()
             if movieLists.isEmpty && sync.isFirstSync {
                 ProgressView()
                     .tint(Theme.accent)
@@ -489,7 +494,7 @@ struct UserProfileView: View {
                 .foregroundColor(Theme.textTertiary)
         }
         .padding(12)
-        .cardStyle(cornerRadius: 16)
+        .cardStyle()
     }
     
     // The picture the user chose here; otherwise their Google account's picture; otherwise a placeholder

@@ -15,7 +15,6 @@ struct ContentView: View {
     @EnvironmentObject var viewModel: AuthenticationViewModel
     @State var showingPopup = false
     @AppStorage(Personalization.aiAllowedKey) private var aiAllowed = false
-    @AppStorage(Personalization.useAIKey) private var useAI = false
     @AppStorage(Personalization.ageRangeKey) private var ageRange = Personalization.notShared
     @AppStorage(Personalization.birthdayKey) private var birthday = ""
     @ObservedObject private var social = SocialStore.shared
@@ -78,10 +77,8 @@ struct ContentView: View {
         let id = UUID()
     }
 
-    // Sparkles mark Discover as AI-powered, so they only show while AI Picks is the chosen source
-    private var discoverIcon: String {
-        aiAllowed && useAI && Personalization.ageRange(birthday: birthday, legacy: ageRange) != Personalization.under18 ? "sparkles" : "rectangle.on.rectangle.angled"
-    }
+    // The same icon whichever source Discover uses; Discover itself says when its picks come from the AI
+    private var discoverIcon: String { "rectangle.on.rectangle.angled" }
     
     var body: some View {
         TabView(selection: $tab) {

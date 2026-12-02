@@ -144,8 +144,8 @@ struct MovieNightView: View {
                     .font(.caption.weight(.semibold))
                     .foregroundColor(Theme.textSecondary)
                 if let reason = movie.reason {
-                    // Sparkles only mark the AI's picks; Classic reasons come from TMDb and the watchlists
-                    Label(reason, systemImage: movie.ai == true ? "sparkles" : "film.stack")
+                    // The AI mark only goes on the AI's picks; Classic reasons come from TMDb and the watchlists
+                    Label(reason, systemImage: movie.ai == true ? Theme.aiSymbol : "film.stack")
                         .font(.caption)
                         .foregroundColor(Theme.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -156,7 +156,7 @@ struct MovieNightView: View {
             Spacer(minLength: 0)
         }
         .padding(14)
-        .cardStyle(cornerRadius: 18)
+        .cardStyle()
         // Tapping anywhere but the button opens the film's info
         .contentShape(Rectangle())
         .onTapGesture {
@@ -221,7 +221,7 @@ enum MovieNightMessages {
             ?? "Everyone needs to allow AI features for AI Picks."
         case 429: return "You've used today's AI picks. Try again tomorrow."
         case 503: return "AI picks aren't available right now."
-        default: return "Something went wrong. Check your connection and try again."
+        default: return "Couldn't get picks. Check your connection and try again."
         }
     }
 }
@@ -397,7 +397,7 @@ struct MovieNightGroupsSection: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Text("Movie Night Groups")
-                    .font(.title3.weight(.bold))
+                    .font(Theme.display(.title3, weight: .bold))
                     .foregroundColor(Theme.textPrimary)
                 Spacer()
                 if !social.following.isEmpty {
@@ -464,7 +464,7 @@ struct MovieNightGroupsSection: View {
                         }
                     }
                     .padding(12)
-                    .cardStyle(cornerRadius: 16)
+                    .cardStyle()
                 }
                 .buttonStyle(PressableButtonStyle(scale: 0.98))
                 // A shortcut: the group's members screen has the same button

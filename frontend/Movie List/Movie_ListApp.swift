@@ -34,6 +34,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
     NotificationManager.shared.configure(application)
     // Region events relaunch the app in the background, so the location manager has to be ready at launch
     TheatreCheckIns.shared.configure()
+    Theme.configureNavigationBar()
     return true
     }
 
@@ -103,37 +104,22 @@ struct Movie_ListApp: App {
 // MARK: - Welcome
 
 struct WelcomeView: View {
-    @State private var glow = false
-
     var body: some View {
-        VStack(spacing: 18) {
-            ZStack {
-                Circle()
-                    .fill(Theme.accentGradient)
-                    .frame(width: 120, height: 120)
-                    .blur(radius: glow ? 40 : 24)
-                    .opacity(glow ? 0.8 : 0.45)
-                Circle()
-                    .fill(Theme.surface)
-                    .frame(width: 96, height: 96)
-                    .overlay(Circle().stroke(Theme.accentGradient, lineWidth: 2))
-                Image(systemName: "film.fill")
-                    .font(.system(size: 40, weight: .semibold))
-                    .foregroundStyle(Theme.accentGradient)
-            }
-            .scaleEffect(glow ? 1.04 : 0.98)
-            .onAppear {
-                withAnimation(.easeInOut(duration: 2.4).repeatForever(autoreverses: true)) {
-                    glow = true
-                }
-            }
-            .appearAnimation()
-
+        VStack(spacing: 14) {
+            Image(systemName: "film")
+                .font(.system(size: 34, weight: .regular))
+                .foregroundColor(Theme.accent)
+                .accessibilityHidden(true)
+                .appearAnimation()
             Text("Marquee")
-                .font(.system(size: 44, weight: .heavy, design: .rounded))
+                .font(Theme.display(48, weight: .black))
                 .foregroundColor(Theme.textPrimary)
                 .appearAnimation(delay: 0.1)
-            Text("Rank every film you love.\nHead to head, one pick at a time.")
+            Rectangle()
+                .fill(Theme.textPrimary)
+                .frame(width: 44, height: 2)
+                .accessibilityHidden(true)
+            Text("Plan movie nights. Find the next film.\nKeep score of everything you watch.")
                 .font(.body)
                 .foregroundColor(Theme.textSecondary)
                 .multilineTextAlignment(.center)

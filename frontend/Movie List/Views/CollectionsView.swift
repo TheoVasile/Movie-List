@@ -275,7 +275,7 @@ struct CollectionDetailView: View {
         List {
             VStack(alignment: .leading, spacing: 8) {
                 Text(collection.total.map { "\(collection.watched.count) of \($0) seen" } ?? "\(collection.watched.count) seen")
-                    .font(.title3.weight(.heavy))
+                    .font(Theme.display(.title3, weight: .heavy))
                     .foregroundColor(Theme.textPrimary)
                 ProgressView(value: collection.progress)
                     .tint(Theme.accent)

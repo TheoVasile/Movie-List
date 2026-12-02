@@ -277,7 +277,7 @@ struct TermsAcceptanceView: View {
                     }
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Terms of Service")
-                            .font(.system(size: 32, weight: .heavy, design: .rounded))
+                            .font(Theme.display(32, weight: .heavy))
                             .foregroundColor(Theme.textPrimary)
                         Text(terms.map { "Last updated \($0.updated)" }
                              ?? (isUpdate ? "Please review the changes to keep using Marquee." : "Please review them to start using Marquee."))

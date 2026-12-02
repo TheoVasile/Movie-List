@@ -21,7 +21,7 @@ struct Movie: Identifiable, Codable {
     var genre_ids: [Int]?
     // Why this film was picked: from the AI, or for Classic movie nights a line like "On both your watchlists"
     var reason: String?
-    // True when the AI (Claude) picked it; only then does the reason get the AI's sparkles
+    // True when the AI (Claude) picked it; only then does the reason get the AI mark
     var ai: Bool? = nil
     // Only sent by Discover's ranked feed: how well the server thinks it fits, why it was picked ("seed", "taste",
     // "explore", "friend" or "trending") and, for "friend", who recommended it. Older servers leave them out

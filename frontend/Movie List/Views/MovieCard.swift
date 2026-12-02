@@ -20,7 +20,7 @@ struct MovieCard: View {
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
                         .stroke(Theme.accentGradient, lineWidth: isHighlighted ? 3 : 0)
                 )
-                .shadow(color: isHighlighted ? Theme.accent.opacity(0.5) : Theme.shadow.opacity(0.45), radius: isHighlighted ? 18 : 10, y: 6)
+                .shadow(color: Theme.shadow.opacity(0.35), radius: 8, y: 4)
             VStack(alignment: .leading, spacing: 2) {
                 Text(movie.title ?? "None")
                     .font(.subheadline.weight(.bold))

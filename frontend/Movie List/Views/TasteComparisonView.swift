@@ -86,7 +86,7 @@ struct TasteComparisonView: View {
                         .animation(.easeOut(duration: 0.8), value: match)
                     VStack(spacing: 0) {
                         Text("\(Int((match * 100).rounded()))%")
-                            .font(.system(size: 24, weight: .heavy, design: .rounded))
+                            .font(Theme.display(24, weight: .heavy))
                             .foregroundColor(Theme.textPrimary)
                             .contentTransition(.numericText())
                         Text("match")
@@ -104,7 +104,7 @@ struct TasteComparisonView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(18)
-        .cardStyle(cornerRadius: 20)
+        .cardStyle()
         .accessibilityElement(children: .combine)
     }
 
@@ -138,7 +138,7 @@ struct TasteComparisonView: View {
             statRow("Top \(Self.topCount) on TMDb", score(me.topAverage), score(them.topAverage), last: true)
         }
         .padding(16)
-        .cardStyle(cornerRadius: 18)
+        .cardStyle()
     }
 
     private func columnHeader(_ title: String) -> some View {
@@ -195,7 +195,7 @@ struct TasteComparisonView: View {
             }
         }
         .padding(16)
-        .cardStyle(cornerRadius: 18)
+        .cardStyle()
     }
 
     private func legend(_ title: String, style: AnyShapeStyle) -> some View {
@@ -249,7 +249,7 @@ struct TasteComparisonView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
-        .cardStyle(cornerRadius: 18)
+        .cardStyle()
     }
 
     private func topFiftyCard(_ comparison: Comparison) -> some View {
@@ -266,7 +266,7 @@ struct TasteComparisonView: View {
             }
         }
         .padding(16)
-        .cardStyle(cornerRadius: 18)
+        .cardStyle()
     }
 
     private func topColumn(_ title: String, films: [StatFilm], shared: Set<Int64>) -> some View {
@@ -324,7 +324,7 @@ struct TasteComparisonView: View {
                     .foregroundColor(Theme.textTertiary)
             }
             .padding(16)
-            .cardStyle(cornerRadius: 18)
+            .cardStyle()
         }
         .buttonStyle(PressableButtonStyle(scale: 0.98))
     }

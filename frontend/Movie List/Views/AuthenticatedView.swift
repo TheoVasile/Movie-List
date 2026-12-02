@@ -95,8 +95,8 @@ struct AuthenticatedView<Content, Unauthenticated>: View where Content: View, Un
                 if let unauthenticated {
                     unauthenticated
                 } else {
-                    Text("Oops! You're not logged in.")
-                        .font(.title2.weight(.bold))
+                    Text("You're signed out.")
+                        .font(Theme.display(.title2, weight: .bold))
                         .foregroundColor(Theme.textPrimary)
                 }
                 Spacer()

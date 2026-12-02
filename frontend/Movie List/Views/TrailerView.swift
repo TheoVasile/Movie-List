@@ -95,7 +95,7 @@ struct TrailerSheet: View {
                         .shadow(color: Theme.shadow.opacity(0.5), radius: 18, y: 8)
                     VStack(alignment: .leading, spacing: 4) {
                         Text(title)
-                            .font(.title3.weight(.bold))
+                            .font(Theme.display(.title3, weight: .bold))
                             .foregroundColor(Theme.textPrimary)
                         if let name = trailer.name {
                             Text(name)

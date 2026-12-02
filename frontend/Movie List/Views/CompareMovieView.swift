@@ -79,7 +79,7 @@ struct CompareMovieView: View {
             }
             if let onSmartPlace {
                 Button(action: onSmartPlace) {
-                    Label("Let AI place it", systemImage: "sparkles")
+                    Label("Let AI Place It", systemImage: Theme.aiSymbol)
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Theme.accentGradient)
                 }
@@ -98,9 +98,9 @@ struct CompareMovieView: View {
                     .opacity(0.5)
             }
         )
-        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: 28, style: .continuous)
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
                 .stroke(Theme.stroke, lineWidth: 1)
         )
         .shadow(color: Theme.shadow.opacity(0.5), radius: 30, y: 12)
@@ -122,7 +122,7 @@ struct CompareMovieView: View {
                 .foregroundStyle(Theme.accentGradient)
                 .contentTransition(.numericText())
             Text(isFindingStart ? "Finding a good place to start…" : prompt)
-                .font(.title3.weight(.bold))
+                .font(Theme.display(.title3, weight: .bold))
                 .foregroundColor(Theme.textPrimary)
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
@@ -147,13 +147,12 @@ struct CompareMovieView: View {
 
     private var versusBadge: some View {
         Text("VS")
-            .font(.system(size: 15, weight: .black, design: .rounded))
+            .font(Theme.display(15, weight: .black))
             .foregroundColor(Theme.onAccent)
             .frame(width: 44, height: 44)
             .background(Theme.accentGradient)
             .clipShape(Circle())
             .overlay(Circle().stroke(Theme.background, lineWidth: 4))
-            .shadow(color: Theme.accentSecondary.opacity(0.5), radius: 10)
     }
 
     // How much of the list has been ruled out so far

@@ -55,7 +55,7 @@ struct SignInView: View {
                     VStack(alignment: .leading, spacing: 16) {
                         VStack(alignment: .leading, spacing: 6) {
                             Text("Welcome back")
-                                .font(.system(size: 32, weight: .heavy, design: .rounded))
+                                .font(Theme.display(32, weight: .heavy))
                                 .foregroundColor(Theme.textPrimary)
                             Text("Sign in to pick up where you left off.")
                                 .foregroundColor(Theme.textSecondary)
@@ -178,7 +178,7 @@ struct PasswordResetView: View {
                         .font(.system(size: 40))
                         .foregroundStyle(Theme.accentGradient)
                     Text("Check your email")
-                        .font(.title2.bold())
+                        .font(Theme.display(.title2, weight: .bold))
                         .foregroundColor(Theme.textPrimary)
                     Text("If an account exists for \(sentTo), we've sent it a link to choose a new password. It can take a minute to arrive, so check your spam folder too.")
                         .foregroundColor(Theme.textSecondary)
@@ -189,7 +189,7 @@ struct PasswordResetView: View {
                     .padding(.top, 8)
                 } else {
                     Text("Reset your password")
-                        .font(.title2.bold())
+                        .font(Theme.display(.title2, weight: .bold))
                         .foregroundColor(Theme.textPrimary)
                     Text("Enter the email you signed up with and we'll send you a link to choose a new password.")
                         .foregroundColor(Theme.textSecondary)
@@ -267,30 +267,9 @@ struct AppleSignInButton: View {
 }
 
 struct AuthBackground: View {
-    @State private var shift = false
-
     var body: some View {
-        ZStack {
-            Theme.background
-            Circle()
-                .fill(Theme.accent)
-                .frame(width: 320, height: 320)
-                .blur(radius: 120)
-                .opacity(0.35)
-                .offset(x: shift ? -120 : -60, y: shift ? -300 : -240)
-            Circle()
-                .fill(Theme.accentSecondary)
-                .frame(width: 300, height: 300)
-                .blur(radius: 120)
-                .opacity(0.3)
-                .offset(x: shift ? 140 : 80, y: shift ? 320 : 260)
-        }
-        .ignoresSafeArea()
-        .onAppear {
-            withAnimation(.easeInOut(duration: 6).repeatForever(autoreverses: true)) {
-                shift = true
-            }
-        }
+        Theme.background
+            .ignoresSafeArea()
     }
 }
 

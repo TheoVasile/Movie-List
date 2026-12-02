@@ -237,7 +237,7 @@ private extension ExcelImportView {
                     .foregroundColor(Theme.textTertiary)
             }
             .padding(14)
-            .cardStyle(cornerRadius: 16)
+            .cardStyle()
         }
     }
 
@@ -273,7 +273,7 @@ private extension ExcelImportView {
                 Spacer()
             }
             .padding(14)
-            .cardStyle(cornerRadius: 16)
+            .cardStyle()
         }
         .buttonStyle(PressableButtonStyle())
     }
@@ -283,7 +283,7 @@ private extension ExcelImportView {
             ProgressView(value: Double(progress.done), total: Double(max(progress.total, 1)))
                 .tint(Theme.accent)
             Text("Matching your films")
-                .font(.title3.weight(.bold))
+                .font(Theme.display(.title3, weight: .bold))
                 .foregroundColor(Theme.textPrimary)
             Text(progress.done < progress.total ? "\(progress.done) of \(progress.total) from \(currentSheet)" : "Saving to your lists")
                 .font(.subheadline.monospacedDigit())
@@ -462,7 +462,7 @@ private extension ExcelImportView {
             }
 
             guard !results.isEmpty else {
-                errorMessage = "Something went wrong while importing. Check your connection and try again."
+                errorMessage = "The import stopped partway. Check your connection and try again."
                 withAnimation(Theme.spring) {
                     step = previousStep
                 }

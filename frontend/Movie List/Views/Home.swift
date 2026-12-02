@@ -87,9 +87,9 @@ struct Home: View {
                             }
                         }
                     } label: {
-                        Image(systemName: "plus.circle.fill")
-                            .font(.title3)
-                            .foregroundStyle(Theme.accentGradient)
+                        Image(systemName: "plus")
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(Theme.accent)
                     }
                     .accessibilityLabel("New List or Import")
                 }
@@ -149,15 +149,11 @@ private extension Home {
 
     var header: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(greeting.uppercased())
-                .font(.caption.weight(.bold))
-                .tracking(1.5)
-                .foregroundStyle(Theme.accentGradient)
             Text(movieLists.isEmpty
-                 ? sync.isFirstSync ? "Loading your lists…" : "Start your first collection"
+                 ? sync.isFirstSync ? "Loading your lists…" : "No lists yet"
                  : "\(movieLists.count) \(movieLists.count == 1 ? "list" : "lists") · \(totalTitles)")
-                .font(.subheadline)
-                .foregroundColor(Theme.textSecondary)
+                .monospacedDigit()
+                .sectionLabel()
             if let error = sync.lastError, !movieLists.isEmpty, !sync.isSyncing {
                 // Cached lists are still usable, so this stays small
                 Button {
@@ -179,15 +175,6 @@ private extension Home {
         .padding(.top, 4)
         .animation(Theme.spring, value: sync.lastError)
         .appearAnimation()
-    }
-
-    var greeting: String {
-        let hour = Calendar.current.component(.hour, from: Date())
-        // displayName falls back to the email address, which reads badly in a greeting
-        let name = viewModel.user?.displayName ?? ""
-        let firstName = name.contains("@") ? "" : name.split(separator: " ").first.map(String.init) ?? ""
-        let timeOfDay = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening"
-        return firstName.isEmpty ? timeOfDay : "\(timeOfDay), \(firstName)"
     }
 
     // Each film or show once, however many lists it's in, e.g. "984 films · 32 shows"
@@ -231,7 +218,7 @@ private extension Home {
                 EmptyStateView(
                     icon: "film.stack",
                     title: "No lists yet",
-                    message: "Create a list and start ranking the films you love.",
+                    message: "Make one for what you've seen, what you want to see, or anything else.",
                     actionTitle: "Create a List"
                 ) {
                     showPopup = true
@@ -516,7 +503,7 @@ private struct ListCard: View {
                 }
             VStack(alignment: .leading, spacing: 3) {
                 Text(movieList.name ?? "No Name")
-                    .font(.headline)
+                    .font(Theme.display(.headline))
                     .foregroundColor(Theme.textPrimary)
                     .lineLimit(1)
                 HStack(spacing: 4) {
@@ -545,12 +532,11 @@ private struct ListCard: View {
                     .opacity(0.6)
             }
         )
-        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
                 .stroke(Theme.stroke, lineWidth: 1)
         )
-        .shadow(color: Theme.shadow.opacity(0.35), radius: 12, y: 8)
     }
 
     // Top three films fanned out like a hand of cards, #1 in front

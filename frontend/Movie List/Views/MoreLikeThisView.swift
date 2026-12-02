@@ -77,7 +77,7 @@ struct MoreLikeThisView: View {
                     .tracking(1.5)
                     .foregroundStyle(Theme.accentGradient)
                 Text(source.title)
-                    .font(.title3.weight(.heavy))
+                    .font(Theme.display(.title3, weight: .heavy))
                     .foregroundColor(Theme.textPrimary)
                     .lineLimit(2)
                 let year = Theme.year(from: source.release_date)

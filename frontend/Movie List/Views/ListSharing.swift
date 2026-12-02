@@ -159,7 +159,7 @@ struct ListShareCard: View {
                     .tracking(1.5)
                     .foregroundStyle(Theme.accentGradient)
                 Text(listName)
-                    .font(.system(size: 30, weight: .heavy, design: .rounded))
+                    .font(Theme.display(30, weight: .heavy))
                     .foregroundColor(Theme.textPrimary)
                     .lineLimit(2)
             }
@@ -167,7 +167,7 @@ struct ListShareCard: View {
                 ForEach(entries, id: \.rank) { entry in
                     HStack(spacing: 14) {
                         Text("\(entry.rank)")
-                            .font(.system(size: 24, weight: .heavy, design: .rounded))
+                            .font(Theme.display(24, weight: .heavy))
                             .monospacedDigit()
                             .foregroundStyle(entry.rank <= 3 ? AnyShapeStyle(Theme.accentGradient) : AnyShapeStyle(Theme.textTertiary))
                             .frame(width: 36)

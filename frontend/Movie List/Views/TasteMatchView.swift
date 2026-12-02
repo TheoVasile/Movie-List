@@ -131,8 +131,8 @@ struct TasteMatchView: View {
             }
             .frame(width: 110, height: 110)
             .accessibilityHidden(true)
-            Text(theyNeedMore ? "\(theirName) hasn't ranked enough films yet" : "Rank a few more films to unlock your Taste Match")
-                .font(.title3.weight(.heavy))
+            Text(theyNeedMore ? "\(theirName) hasn't ranked enough films yet" : "Rank a few more films to see your Taste Match")
+                .font(Theme.display(.title3, weight: .heavy))
                 .foregroundColor(Theme.textPrimary)
                 .multilineTextAlignment(.center)
             Text(theyNeedMore
@@ -238,7 +238,7 @@ struct TasteMatchView: View {
     static func shareText(_ match: TasteMatch) -> String {
         let theirName = match.them.handle.map { "@\($0)" } ?? match.them.display_name
         let score = match.score ?? 0
-        return "\(theirName) and I are \(score)% film-compatible on Marquee (\(match.tier ?? TasteMatchCard.tier(score))). Find your taste match!"
+        return "\(theirName) and I are \(score)% film-compatible on Marquee (\(match.tier ?? TasteMatchCard.tier(score))). See how yours compares."
     }
 }
 
@@ -294,7 +294,7 @@ struct TasteMatchCard: View {
             ring
             VStack(spacing: 4) {
                 Text(match.tier ?? Self.tier(score))
-                    .font(.system(size: isStory ? 26 : 20, weight: .heavy, design: .rounded))
+                    .font(Theme.display(isStory ? 26 : 20, weight: .heavy))
                     .foregroundColor(Theme.textPrimary)
                     .multilineTextAlignment(.center)
                     .lineLimit(1)
@@ -321,8 +321,8 @@ struct TasteMatchCard: View {
                 LinearGradient(colors: [.clear, Theme.accentSecondary.opacity(0.16)], startPoint: .center, endPoint: .bottom)
             }
         )
-        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).stroke(Theme.stroke, lineWidth: 1))
+        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.stroke, lineWidth: 1))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(TasteMatchView.shareText(match))
     }
@@ -350,7 +350,7 @@ struct TasteMatchCard: View {
                     .scaledToFill()
             } else {
                 Text(String(name.first ?? "?").uppercased())
-                    .font(.system(size: size * 0.45, weight: .bold, design: .rounded))
+                    .font(Theme.display(size * 0.45, weight: .bold))
                     .foregroundColor(Theme.onAccent)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(Theme.accentGradient)
@@ -373,7 +373,7 @@ struct TasteMatchCard: View {
                 .rotationEffect(.degrees(-90))
             VStack(spacing: 0) {
                 CountingPercent(value: Double(score) * progress)
-                    .font(.system(size: isStory ? 44 : 36, weight: .heavy, design: .rounded))
+                    .font(Theme.display(isStory ? 44 : 36, weight: .heavy))
                     .foregroundColor(Theme.textPrimary)
                 Text("film-compatible")
                     .font(.caption.weight(.semibold))
