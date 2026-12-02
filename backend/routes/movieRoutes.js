@@ -17,6 +17,7 @@ const { isTV, tmdbPath, showAsFilm, filmGenres, tvGenres } = require("../service
 const { showDetails, seasonEpisodes } = require("../services/tvEpisodes");
 const { directedFilms } = require("../services/directorFilmography");
 const { similarFilms } = require("../services/similarFilms");
+const { searchFilms } = require("../services/filmSearch");
 const { buildDiscover, toDiscoverMovie } = require("../services/discoverFeed");
 const { parseSeeds, rerankByTaste, quality, groupTaste, rankForGroup, GROUP_QUALITY } = require("../services/discoverRanker");
 const { GENRE_NAMES } = require("../services/tasteMatch");
@@ -30,50 +31,6 @@ const router = express.Router();
 // The list's owner, or someone they invited to edit it
 const editsBodyList = requireListOwner.requireListEditor((req) => req.body.list_id);
 
-// Lowercase, treat "&" as "and", drop punctuation and a leading article so
-// "Home, Alone" matches "Home Alone" and "godfather" matches "The Godfather"
-function normalizeTitle(title = "") {
-    return title
-        .toLowerCase()
-        .replace(/&/g, " and ")
-        .replace(/[^\p{L}\p{N}\s]/gu, " ")
-        .replace(/\s+/g, " ")
-        .trim()
-        .replace(/^(the|a|an) (?=\S)/, "");
-}
-
-// TMDb's own ordering leans on short-term popularity, which can bury well-known films
-// (e.g. Home Alone (1990) ranks 11th out of season). Rank by how known a film is instead,
-// scaled by how well its title matches. Scaling rather than adding keeps an obscure exact
-// match ("Bardo", 3 votes) from beating a known film whose title only starts with the
-// query ("BARDO, False Chronicle of a Handful of Truths", 278 votes)
-function titleMatchWeight(movie, query) {
-    const titles = [movie.title, movie.original_title].map(normalizeTitle);
-    const queryWords = query.split(" ");
-    if (titles.includes(query)) {
-        return 1;
-    }
-    if (titles.some((t) => t.startsWith(query))) {
-        return 0.8;
-    }
-    // Every query word starts some word of the title, e.g. "lost new york" in "Home Alone 2: Lost in New York"
-    if (titles.some((t) => {
-        const words = t.split(" ");
-        return queryWords.every((q) => words.some((w) => w.startsWith(q)));
-    })) {
-        return 0.6;
-    }
-    // TMDb matched it some other way, such as an alternative title
-    return 0.3;
-}
-
-function relevanceScore(movie, query) {
-    // Vote count is a stable measure of how known a film is; popularity gives
-    // recent releases that haven't gathered votes yet a smaller boost
-    const fame = Math.log10((movie.vote_count || 0) + 1) + 0.5 * Math.log10((movie.popularity || 0) + 1);
-    return titleMatchWeight(movie, query) * fame;
-}
-
 router.get("/search", async (req, res) => {
     try {
         const { name } = req.query;
@@ -83,32 +40,17 @@ router.get("/search", async (req, res) => {
         // TV shows too, for app versions that can tell them apart (see services/tmdbMedia.js)
         const types = req.query.include_tv === "1" ? ["movie", "tv"] : ["movie"];
 
-        const params = {
-            query: name,
-            include_adult: false,
-            language: "en-US",
-        };
-
-        // The ranked results are cached for an hour, since many people search for the same few films
-        const key = `search:${types.join(",")}:${String(name).trim().toLowerCase()}`;
-        const ranked = await cached(key, HOUR, async () => {
-            // Two pages, since the film being looked for can sit past TMDb's first 20 results
+        // The ranked results are cached for an hour, since many people search for the same few films. Typos are
+        // forgiven (services/filmSearch.js): the looser searches that takes are cached for a day, as they're shared
+        // by many misspellings
+        const key = `search:v2:${types.join(",")}:${String(name).trim().toLowerCase()}`;
+        const ranked = await cached(key, HOUR, () => {
             console.log("📡 Fetching movies from TMDb...");
-            const pages = await Promise.all(types.flatMap((type) => [1, 2].map((page) =>
-                fetchTmdb(`search/${type}`, { ...params, page })
-                    .then((data) => (type === "tv" ? data.results.map(showAsFilm) : data.results)))));
-            const seen = new Set();
-            const movies = pages
-                .flat()
-                .filter((movie) => !seen.has(movie.id) && seen.add(movie.id));
-
-            // Array.prototype.sort is stable, so equal scores keep TMDb's order
-            const query = normalizeTitle(name);
-            return movies
-                .map((movie) => ({ movie, score: relevanceScore(movie, query) }))
-                .sort((a, b) => b.score - a.score)
-                .slice(0, 20)
-                .map(({ movie }) => movie);
+            return searchFilms(String(name), {
+                types,
+                get: fetchTmdb,
+                fallbackGet: (path, params) => tmdbGet(path, params, DAY),
+            });
         }, (from) => console.log(`⚡ Search served from the ${from} cache`));
 
         console.log("✅ Movies fetched successfully!");
